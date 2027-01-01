@@ -1,43 +1,56 @@
 ---
-name: yt-viral
+name: yt-script
 description: >-
-  Find what is actually working in the user's niche on YouTube and rank it
-  by how far each video beat its own channel, then name the formula. Use for
-  "what's working right now", "find viral videos in my niche", "why did this
-  blow up", competitor research, or a swipe file.
+  Write a YouTube video script from a raw idea - hook options off 21
+  formulas, scored, then the full spoken script with the retention beats
+  marked. Use whenever the user wants a video script, a hook, an opening
+  line, "what should I say", "write my next video", or is about to record
+  and does not have the first fifteen seconds yet.
 ---
 
-# yt-viral
+# yt-script
 
-Raw view counts rank channel size, not ideas. This ranks by **multiple over each channel's own
-median**, which is the only version of the question that is about the video.
+One idea into a script somebody finishes.
+
+Two tools live in this folder and both actually run. Use them. Do not eyeball the hook.
 
 ```bash
-python3 swipe.py collected.json --min 2.0
+python3 hookscore.py hooks.txt              # rank your hook options
+python3 hookscore.py --hook "one line"      # score a single one
 ```
 
-## Collecting the input
+## Before you write
 
-You need at least **four videos per channel** or a median means nothing, and the tool will skip the
-channel and tell you it did. Collect them however the user prefers - `yt-dlp --flat-playlist -J`
-against a channel URL is the fastest, the public page works, a manual list works.
+1. Read `~/.claude/youtube/voice.md` if it exists. That is the user's voice profile: how they talk
+   on camera, the words they never use, who they are talking to, what they will not claim. If it
+   does not exist, ask for **three of their own videos**, read or transcribe them, infer the voice,
+   and write the file. A script in the wrong voice is worse than no script, because they have to
+   read it out loud.
+2. Never invent a number, a result or a source. If a figure would strengthen it and you do not have
+   one, ask for it or write the line without it.
 
-```json
-[{"channel":"...","title":"...","views":412000,"url":"...","duration":613}]
-```
+## The shape
 
-**Read, do not scrape.** Public listings only, never a logged-in session, never the user's own
-account credentials.
+**The first 15 seconds is the whole job.** It does three things or the video leaks: confirm the
+click the title promised, open a question the viewer cannot close, and prove the payoff exists.
 
-## Reading the output
+1. **Hook.** Write FIVE against [the 21 formulas](hooks.json), run them through `hookscore.py`,
+   keep the top two, and show the user both with their scores. Never hand over one hook.
+2. **The turn** (0:15-0:45). Say what the video is going to do, in one sentence, and start doing it.
+   No channel intro, no "before we get started", no subscribe pitch. Those are the single most
+   common cause of the 0:30 cliff.
+3. **The body.** One idea per beat. Mark each beat with what is ON SCREEN, not just what is said -
+   a talking head with nothing to look at is a podcast.
+4. **The payoff.** Deliver the thing the hook promised, explicitly, and say that you are delivering
+   it: "that is the prompt, it is in the description".
+5. **The close.** One ask. Not three.
 
-The multiple is the signal. The formula line is a judgement about the TITLE, matched against
-[the 21 formulas](../yt-script/hooks.json) - it is not a claim about why the video worked, and you
-should say so when you present it.
+## What to hand back
 
-What to hand back: the top five with their multiples, the formula each used, and the ONE structural
-thing they share. Then the harder line - which of those the user could actually make this week, in
-their voice, with what they have.
+- the two best hooks with their scored panels
+- the script, beat by beat, with `[ON SCREEN: ...]` on every beat
+- the runtime estimate at 150 words per minute
+- one line naming which formula the winning hook used and why it fits this idea
 
 ## The gate
 
