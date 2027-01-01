@@ -1,1 +1,2 @@
 - [ ] Gong farmer, Tudor London (script ready, video blocked: see why-it-sucks-to-be-a-gong-farmer/STATUS.md)
+- [x] Executioner, 1500s Germany (video ready: see why-it-sucks-to-be-an-executioner/package.md)
