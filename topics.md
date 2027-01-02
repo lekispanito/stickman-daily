@@ -1,1 +1,2 @@
+- [ ] Powder monkey, Trafalgar 1805 (script ready, video not made, no credits: see why-it-sucks-to-be-a-powder-monkey/STATUS.md)
 - [ ] Gong farmer, Tudor London (script ready, video blocked: see why-it-sucks-to-be-a-gong-farmer/STATUS.md)
